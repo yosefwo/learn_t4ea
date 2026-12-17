@@ -67,7 +67,7 @@ function snippet(e,words){
  return (start?'…':'')+body.slice(start,start+180)+(body.length>start+180?'…':'');
 }
 function render(){
- const raw=input.value.trim(),q=norm(raw), words=tokens(raw);results.replaceChildren();
+ const raw=input.value.trim(),q=norm(raw).replace(/\bmultiple answers (?:are )?possible\b/g,'').replace(/\bselect all that apply\b/g,'').trim(), words=tokens(raw);results.replaceChildren();
  if(!q){status.textContent='';const p=document.createElement('p');p.className='ss-empty';p.textContent='חיפוש בעברית ובאנגלית בכל המדריכים, כולל שאלות ותשובות לבחירה.';results.append(p);return}
  const matches=catalog.filter(e=>!quizOnly.checked||e.kind==='שאלת מבחן').map(e=>({e,score:match(e,q,words)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.e.title.localeCompare(b.e.title));
  status.textContent=matches.length+' תוצאות'+(!loaded?' · טוען את שאר המדריכים…':failed.length?' · חלק מהמדריכים לא נטענו':'');
