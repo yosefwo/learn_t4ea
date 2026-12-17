@@ -1,0 +1,22 @@
+#site-search-open{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:bold;white-space:nowrap}
+#site-search-dialog{box-sizing:border-box;width:min(720px,calc(100% - 24px));max-width:100%;max-height:min(82vh,740px);padding:0;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 60px #0004;overflow:auto;direction:rtl}
+#site-search-dialog::backdrop{background:#10171999}
+#site-search-dialog .ss-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;gap:12px}
+#site-search-dialog h2{margin:0;font-size:1.25rem;color:var(--accent)}
+#site-search-dialog .ss-input{display:flex;align-items:center;gap:8px;margin:4px 18px 8px;padding:5px 8px;border:1px solid var(--border);border-radius:9px;color:var(--accent)}
+#site-search-dialog .ss-input input{min-width:0;flex:1;border:0;background:transparent;padding:8px;color:var(--text)}
+#site-search-dialog .ss-input input::-webkit-search-cancel-button{display:none}
+#site-search-dialog .ss-input:focus-within{outline:2px solid var(--accent)}
+#site-search-dialog button{line-height:1.4;padding:6px 10px}
+#site-search-dialog .ss-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 18px 12px;font-size:14px}
+#site-search-dialog .ss-tools input{accent-color:var(--accent)}
+#site-search-status{color:var(--muted)}
+#site-search-results{border-top:1px solid var(--border);padding:0 10px 12px}
+#site-search-dialog .ss-result{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:12px 10px;border-bottom:1px solid var(--border);text-decoration:none;border-radius:6px;overflow-wrap:anywhere}
+#site-search-dialog .ss-result:hover,#site-search-dialog .ss-result:focus-visible{background:var(--soft);opacity:1}
+#site-search-dialog .ss-result strong{font-size:16px;color:var(--accent);line-height:1.4;text-align:start}
+#site-search-dialog .ss-result small,#site-search-dialog .ss-result span,#site-search-dialog .ss-empty{color:var(--muted);font-size:14px;line-height:1.45}
+#site-search-dialog .ss-empty{padding:14px}
+.ss-target{outline:3px solid var(--accent);outline-offset:4px}
+@media(max-width:600px){#site-search-open{padding:7px 9px}#site-search-dialog{max-height:85dvh}#site-search-dialog .ss-result strong{font-size:15px}}
+@media print{#site-search-open,#site-search-dialog{display:none!important}}
